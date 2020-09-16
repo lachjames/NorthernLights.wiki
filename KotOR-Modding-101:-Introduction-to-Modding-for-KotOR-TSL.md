@@ -14,27 +14,54 @@ The utility of this folder is probably questionable to people new to KotOR moddi
 
 #### 101PER.rim
 This archive contains only three files (all of which are in GFF format):
- - 001ebo.are: The ARE file, 
- - 001ebo.git: 
- - module.ifo: 
+ - 001ebo.are: The ARE file, which includes some metadata about the module's area (please note, especially for modders of other games using a similar engine, such as NWN, that in KotOR/TSL every module only has one area). Includes information such as area scripts (on enter, on user defined, etc.), music, etc., as well as a list of rooms in the area. When loaded from a save (SAV) archive, ARE files also include information about the state of the area.
+ - 001ebo.git: The GIT file, consisting of a list of the template instances in the level (e.g. creatures, doors, encounters, ...), their positions, and any other metadata specific to the particular _instance_ of the template (rather than information about _every_ instance of that template, which is generally stored in the template itself).
+ - module.ifo: The IFO file, which contains some metadata about the module (such as scripts to run on load, on heartbeat, etc.), as well as the list of module areas (although all modules in KotOR/TSL only have one area).
 
 #### 101PER_s.rim
+This file contains all the content from the base game for a particular module. In both games, this includes all templates specific to the module (that is, templates which are not already present in the "data/templates.bif" archive, which I call "global templates"). It also contains all scripts specific to the module, and (in KotOR 1 only) the dialogs specific to that module as well (in TSL, the dialogs get their own ERF archive, discussed below).
 
 #### 101PER_dlg.erf (TSL Only)
 This is an archive containing all the DLG files used by a given module, archived in ERF format.
 
-
 #### 101PER.mod (TSL Only)
-
+This is an archive in ERF format, which contains _overrides_ for the files in the other three archives. These .mod files don't come with the base game, but they are used by both official game patches and mods (so, depending on which version of the game you get, there may or may not be .mod files for some modules). These .mod files act as a "personal override folder" for a particular module, and will override any items in the other archives with the same name (but it is still superseded by the override folder; TODO: check this?).
 
 #### Layout files
 Modules also have a layout file associated with them, which contains the names and positions of the rooms in a given module. These layouts are stored separately to the other files for a given module (aka not in the modules folder, but rather in the BIF archive Layouts.bif, found in the data folder). 
 
-Layout files are written in plain-text.
+Layout files are written in plain-text, and are therefore relatively straightforward to read and edit (at least compared to GFF files, which require a tool to read/edit).
 
 ### Global files
+Each module has its own templates, scripts, dialogs, etc., but there are also "global files", which are stored in the "data" folder (in BIF archives). Generally (with some exceptions), your mods will not touch these files; instead, you will place files in the override folder if you want to override a file globally.
+
+There are many BIF archives in the data folder, including:
+ - 2da.bif: Contains all the 2DA (two-dimensional arrays). These are very important, so we'll discuss them in their own section further down.
+ - gui.bif: Containing templates for the GUI definition (in GFF format)
+ - items.bif: 
+ - layouts.bif: 
+ - legacy.bif: 
+ - lightmaps.bif: 
+ - models.bif: Contains all the models used in the game (in both KotOR and TSL, all models are either stored here or in the override folder, and are not module-specific)
+ - party.bif: 
+ - player.bif: 
+ - scripts.bif: Contains all the scripts which can be run by any module
+ - sounds.bif: Contains all the sounds which can be accessed by any module
+ - templates.bif: Contains all the templates which can be instantiated by any module
+ - textures.bif: Contains all the textures used in the game (similar to models, to override or add new textures you put them in the override folder, and not in module files).
 
 ### 2DA files
+2DA files are kind of like CSV files, except each column has a header. For example, a simple 2DA file might look like:
+
+| Row | Name    | Weapon         | Level | Model     |
+|-----|---------|----------------|-------|-----------|
+| 0   | Bastila | Lightsaber     | 16    | p_bastila |
+| 1   | Carth   | Blaster pistol | 12    | p_carth   |
+| 2   | HK-47   | Blaster rifle  | 17    | p_hk47    |
+
+_(Note: this is not taken from a real 2DA file, and the values are all made-up and nonsensical. This is for illustration purposes only, so please don't use this as a reference for anything)._
+
+To access data from a 2DA file, we need to reference both a row (the first column) and a column (such as "Name", "Weapon", ...). We'll see how to do this through scripting later, and you can have a try at editing the 2DA file for yourself when you create your first mod in "KotOR Modding 102", but for now just be aware that the game engine relies heavily on the values in these tables for many things, such as appearance, class balancing, etc., and we are still learning new things about the 2DA files even nearly 20 years after KotOR's initial release.
 
 ## Formats
 
