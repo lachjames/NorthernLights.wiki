@@ -372,3 +372,11 @@ KotOR and TSL are both RPGs with a very heavy story element, so it's no surprise
 ### Creating new dialogs
 
 ### Changing the game state through dialogs
+
+### Using the KotOR Level Editor's Built-in Dialog Editor
+( Note: TODO... have to make the dialog editor first :) )
+
+The above steps for creating and editing dialogs can be a bit overwhelming for newer modders, and even for very experienced modders it can take some time (as well as a bit of trial and error) to get dialogs working properly. Fortunately, the KotOR Level Editor (KLE) has a built-in visual dialog editor that can abstract away much of the complexities of creating and editing dialogs.
+
+You can see information on how to use the KLE dialog editor on the "Using the Level Editor" page on this wiki.
+
