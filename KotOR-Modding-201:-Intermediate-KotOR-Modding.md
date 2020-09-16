@@ -14,5 +14,6 @@ Please be aware that, as you progress further into this guide (and then into "Ko
 
 ### Signalling events using the SignalEvent engine action
 
+### Using the OnHeartbeat script to do things (somewhat) regularly
 
 ## NSS Scripting: How it really works under the hood
