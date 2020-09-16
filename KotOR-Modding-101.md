@@ -7,16 +7,18 @@ KotOR/TSL both use (almost) the same game engine: the Odyssey engine, developed 
 The KotOR games use custom archive formats (as many games do) to compress/simplify the file structure behind each game. We will consider the contents of these archives later on, in the formats section - for now, 
 
 ### The override folder
+The utility of this folder is probably questionable to people new to KotOR modding, as the folder comes empty with the base games. However, it's very important - as the name indicates, files placed in this folder will _override_ correspondingly named files found elsewhere in the game files. Essentially, the game looks here for files and, if it doesn't find them, _then_ it goes and looks in the rest of the game files.
 
 ### Modules
 
+
 #### 101PER.rim
-This is an archive containing only a few files:
- - 101per 
+This archive contains only three files (all of which are in GFF format):
+ - 001ebo.are: The ARE file, 
+ - 001ebo.git: 
+ - module.ifo: 
 
 #### 101PER_s.rim
-This archive contains 
-
 
 #### 101PER_dlg.erf (TSL Only)
 This is an archive containing all the DLG files used by a given module, archived in ERF format.
@@ -26,13 +28,26 @@ This is an archive containing all the DLG files used by a given module, archived
 
 
 #### Layout files
-Modules also have a layout file associated with them, which contains the names and positions of the rooms in a given module. These layouts are stored separately to the other files for a given module (aka not in the modules folder, but rather in the 
+Modules also have a layout file associated with them, which contains the names and positions of the rooms in a given module. These layouts are stored separately to the other files for a given module (aka not in the modules folder, but rather in the BIF archive Layouts.bif, found in the data folder). 
+
+Layout files are written in plain-text.
 
 ### Global files
 
 ### 2DA files
 
 ## Formats
+
+### Data formats
+
+#### GFF
+The GFF format is used for the vast majority of the game files in both games. At a high level, it is very similar to a language such as XML/JSON/YAML (in purpose, at least). It is a flexible file format designed to hold key-value pairs.
+
+##### Structs
+
+##### Lists
+
+##### Values
 
 ### Archive formats
 The Odyssey engine mainly uses two different types of archives: RIM and ERF archives. At a high level, these are both very similar to, say, a zip file, and they are simply a way to store a bunch of files as a single file (and possibly compress the collection of files too).
