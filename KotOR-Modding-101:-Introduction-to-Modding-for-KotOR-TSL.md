@@ -1,9 +1,18 @@
-**Note: This guide is written for a wide audience, including those who have never modded KotOR/TSL before, those who would like a refresher, and modders who just want to see if they have any gaps in their knowledge. I do assume enough familiarity that you will understand when I talk about things like dialog, combat, inventory, etc. I will endeavor to avoid spoilers, but please finish the games before modding them (mainly because they're great, but also because you'll be able to better understand how the various systems work).**
-
 ## Introduction
 KotOR/TSL both use (almost) the same game engine: the Odyssey engine, developed by BioWare. This engine is an extension of the Aurora engine used for the Neverwinter Nights games, and is very similar to Aurora in a lot of ways (so much so that I named this project after Aurora). Similarities include file structure, most file types (although there are new fields for the KotOR games), and the general control flow and 
 
-## File structure
+**Note: This guide is written for a wide audience, including those who have never modded KotOR/TSL before, those who would like a refresher, and modders who just want to see if they have any gaps in their knowledge. I do assume enough familiarity that you will understand when I talk about things like dialog, combat, inventory, etc. I will endeavor to avoid spoilers, but please finish the games before modding them (mainly because they're great, but also because you'll be able to better understand how the various systems work).**
+
+### What we'll learn
+In this guide, I will discuss the following key concepts, which should be well-understood by any successful KotOR modder:
+ 1. File structure: The game files for each game are, generally, stored in a collection of "archives" (a sort-of zip file). We'll discuss how these archives are organized, what they contain, and how files in one folder/archive can _override_ a file in another folder/archive.
+ 2. Formats: There are many different file formats used within the game files (most of them custom-built for either the KotOR games or, more commonly, the games that preceded them). Some of these are "archive" formats, which are used like zip files and contain other files within them, and others are "data" formats (with GFF, a custom, XML-like structure, being the most common of these).
+ 3. Modules: 
+ 4. Templates: 
+ 5. Scripting: 
+ 6. Dialogs: 
+
+## 1. File structure
 The KotOR games use custom archive formats (as many games do) to compress/simplify the file structure behind each game. We will consider the contents of these archives later on, in the formats section - for now, 
 
 ### The override folder
@@ -63,7 +72,7 @@ _(Note: this is not taken from a real 2DA file, and the values are all made-up a
 
 To access data from a 2DA file, we need to reference both a row (the first column) and a column (such as "Name", "Weapon", ...). We'll see how to do this through scripting later, and you can have a try at editing the 2DA file for yourself when you create your first mod in "KotOR Modding 102", but for now just be aware that the game engine relies heavily on the values in these tables for many things, such as appearance, class balancing, etc., and we are still learning new things about the 2DA files even nearly 20 years after KotOR's initial release.
 
-## Formats
+## 2. Formats
 
 ### Data formats
 
@@ -94,11 +103,11 @@ MOD files are saved in ERF format.
 #### SAV
 SAV files are saved in ERF format.
 
-## Modules
+## 3. Modules
 
-## Templates
+## 4. Templates
 
-## Scripting
+## 5. Scripting
 Scripting is a crucial part of creating nearly any non-cosmetic mod for the KotOR games. It can be daunting for newer modders, and especially for those who have never written code before, but I promise it's not as bad as it looks.
 
 ### The NSS scripting language
@@ -310,7 +319,7 @@ int StartingConditional() {
 ### NCS and how the scripting language actually works
 This is a significant point of discussion in "KotOR Modding 201", which I suggest reading after this tutorial, and maybe after creating some simple mods first. It goes into much more detail about how the game engine works behind the scenes. For now, we are going to basically consider NSS scripts "magic".
 
-## Dialog
+## 6. Dialog
 KotOR and TSL are both RPGs with a very heavy story element, so it's no surprise that one of the main focuses of many larger mods is to create stories.
 
 ### DLGs and TLKs
