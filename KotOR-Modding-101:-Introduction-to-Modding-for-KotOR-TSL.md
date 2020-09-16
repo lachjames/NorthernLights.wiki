@@ -108,24 +108,190 @@ The KotOR games both use the NSS scripting language, which is almost exactly the
 
 Here is an example script, which calculates the first five Fibonacci numbers and prints them out, one by one:
 ```
-void main () {
-    
+void main() {
+    int n;
+    for (n = 0; n < 15; n++) {
+        int a = 0;
+        int b = 1;
+        int tmp;
+        int i;
+
+        for (i = 0; i < n; i++) {
+            tmp = b;
+            b += a;
+            a = tmp;
+        }
+        PrintInteger(b);
+    }
 }
 ```
 
+Let's step through this script step-by-step and see exactly what it does:
+
+```
+int n;
+```
+This line defines a new integer variable, called n, and does not give it a value.
+
+```
+for (n = 0; n < 15; n++) {
+    ...
+}
+```
+This is a for-loop construct, discussed in further detail below. The start of a for loop contains three elements:
+ - An initialization, which sets the initial value of some variable
+ - A condition, such that when this condition is no longer met the loop will stop iterating
+ - An increment, which changes the counting variable
+
+Note that you can do more complicated things with for loops, but this can get confusing (and is therefore not recommended, as a general rule).
+
+Let's step "inside" the for-loop now, and see what happens at every iteration.
+
+```
+        int a = 0;
+        int b = 1;
+        int tmp;
+        int i;
+
+```
+
+This block of four lines of code defines four integer variables. The variable a is set to 0, b is set to 1, and tmp and i are not given any initial value (because they will be set later).
+
+```
+        for (i = 0; i < n; i++) {
+            ...
+        }
+
+```
+Here we have a for-loop _nested_ inside another for loop - using nested loops is not something you're likely to need for most of your scripts, but it's useful for calculating Fibonacci numbers, as we're doing here.
+
+This for-loop does three things, just like the one before it:
+ - An initialization: we set the initial value of i to 0
+ - A condition for continuing the loop: in this case, we continue if i is less than n
+ - An increment: we increment i by 1 every iteration of the loop
+
+Let's go into this second for-loop now, and see what happens at every iteration.
+
+```
+            tmp = b;
+            b += a;
+            a = tmp;
+```
+
+To calculate the next Fibonacci number, we need to set b = a + b, and a = b, simultaneously. However, we run into a problem: if we change b first, the line "a = b" won't work, because b has already updated, and if we change a first, the line "b = a + b" won't work, because a has already updated! So, we need to store one of these values in a "temporary variable", then modify the original variable we saved a copy of, and then finally use that temporary variable to update the other variable.
+
+In this case, we do the following:
+ - Save b to the temporary variable "tmp"
+ - Add a to b using the "+=" operation
+ - Sets a to the value of "tmp", which was set to the old value of "b" before we added "a" to it in the previous line of code
+
+So, finally, we have updated both the variables properly!
+
 #### Variables
 
+#### Conditional structures
+
+```
+void main () {
+    int x = 0;
+    int y = 1;
+    if (x < 2) {
+        x -= 1;
+    } else {
+        x += 1;
+    }
+}
+```
+#### Control structures
+
+```
+void main () {
+    int i = 0;
+    while (i < 10) {
+        PrintInteger(i);
+        i++;
+    }
+}
+```
 #### Engine Actions
+Calculating Fibonacci numbers is fun, but it's also not very useful if you're trying to mod a game! To interact with either KotOR or TSL, you will probably need to use engine actions, which are essentially named pieces of functionality that you can ask the engine to do. We've already used an action above, when we called PrintInteger(value) and put a variable 
+
+For each game, you can find the list of actions (slightly hidden) in the file "nwscript.nss", contained in the archive "data/scripts.bif". There are hundreds of actions for each game, and far too many to discuss here, so for now we'll just discuss the ones we need as we go along.
+
+You _call_ an engine action using the same syntax you use for subroutines; essentially, you state the name of the action, and then you pass _parameters_ "into" the action (within a set of brackets) after the action's name. For example, we might call the action 
 
 #### Subroutines
+
+Subroutines are blocks of code which we might want to give a name, so we can call them many times without writing them out many times. Subroutines are defined with the following format:
+
+```
+type name (args) {
+    body
+}
+```
+Let's look at each element of the subroutine definition:
+ - type: The type of value returned by a subroutine - a subroutine might not return anything (in which case we set the type to "void"), or it might return, for example, a "string" value (so we set the type to "string"). When we call the subroutine, we can assign the result to a variable, or even use it in another subroutine call!
+
+
+
+Below is a toy example of how subroutines can be defined and used in code:
+
+```
+int mult2 (int x) {
+    return 2 * x;
+}
+
+void main () {
+    int i = 0;
+
+    while (i < 10) {
+        PrintInteger(mult2(i));
+        i++;
+    }
+}
+```
+
+#### Delegate actions
+Some actions are special, because you can take another action or subroutine call and pass _the call itself_ into the action as a parameter. For example, the DelayCommand action takes two actions:
+ - fSeconds: a float number
+ - aActionToDelay: a nested action or subroutine call (despite the name, you can use subroutine calls here too)
+
+For example, we might ask the engine to print the number 42 in five seconds, like follows:
+
+```
+DelayCommand(5.0, PrintInteger(42));
+```
+
+Normally, when we call PrintInteger(42), the number 42 would be instantly printed to the log file. However, because we have wrapped it in a DelayCommand, this action will instead be performed in five seconds (long after the script itself has finished executing).
 
 ### Writing scripts
 
 ### Compiling scripts
+Neither game is able to read the text-based NSS files that we write our code in. We need to "compile" our scripts, converting them into a format the game engine can understand. To do this, we will use a very useful tool called "nwnnsscomp", which was originally developed for Neverwinter Nights (hence the name). There are many versions of nwnnsscomp, some of which work better than others. TODO: link to a good version of nwnnsscomp.
+
+We have two options for using nwnnsscomp:
+ - We can use command line to run it
+ - We can use an open source GUI interface wrapper (developed by yours truly) TODO: add link
+
+When you're getting started, if you have no command line experience, I'd recommend using the GUI tool. However, there are benefits to using the command line tool (such as learning about the command line, which can be very useful while modding, as well as the ability to compile more than one script at a time via command line batching).
 
 ### Using scripts in game
 You can call scripts through a variety of mechanisms, including:
- - When a given dialog line is played
+ - When a given dialog line is _played_
+ - When a given dialog line is being _considered_ (in this case, we use a StartingConditional script, discussed below)
+ - When the player enters an area
+ - When the player
+
+Most of the triggers for scripts are fairly self-explanatory (e.g. OnEnter for areas/triggers/..., OnDamaged, etc.), but a couple of them aren't so obvious (and these ones tend to be the important ones!).
+
+#### OnHeartbeat scripts
+
+#### OnUserDefined scripts
+The base games come with many scripts, which govern things like the friendly/enemy AI, idle movement for creatures, loot tables, etc. It would be painful (and certainly error-prone) to be forced to duplicate an entire script if you just want to make an addition, for example, to what happens when a creature notices the player.
+
+Fortunately, the game's scripts are setup to trigger the OnUserDefined script at many different points (if you've ever heard of or used "event-driven programming", that's exactly what the OnUserDefined script allows). When the OnUserDefined script is called (we'll discuss how to call OnUserDefined in "KotoR Modding 201"), it is passed a "script variable" or "ScriptVar", which can be retrieved within the OnUserDefined script using the engine action "GetRunScriptVar()". There's nothing special about the script variables passed into OnUserDefined - we assign different values different meaning by convention. For example, if the script variable is set to the integer 1002, this indicates that an OnPerception event has occurred (and that the script should act accordingly).
+
+The allocation of different integers to different events might seem quite arbitrary at first (and, to some extent, it is arbitrary). Fortunately, this information is well documented in the NSS scripts included with the game (for an example, take a look at the script k_ai_master.nss, located in the "data/scripts.bif" archive).
 
 ### Conditional scripts
 Most scripts are used to make the game engine **do** something, but sometimes they can be used for another purpose (mainly within dialog files). When looking through the included NSS scripts in either game, you might notice that some of the scripts use a main() function, and others use a StartingConditional() function. While the former has been explained in detail above, the StartingConditional() function is slightly different. These scripts are attached to links in DLG files between either a reply and an entry, or vice versa. These links are discussed in the DLG section, so for now we will focus on the point of StartingConditional() scripts, which is simply to determine whether the player is eligible for a given line of dialog to be played (we return 1 if they are, and 0 if they're not).
