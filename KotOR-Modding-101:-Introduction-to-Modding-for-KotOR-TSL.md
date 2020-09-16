@@ -105,9 +105,51 @@ SAV files are saved in ERF format.
 
 ## 3. Modules
 
-## 4. Templates
+## 4. Template files
+In this section, we discuss the main template file types (all of which are stored in GFF format). Templates are, as the name implies, a sort of "blueprint", which can be instantiated within the game (perhaps once, or as many times as you would like). So far, we have called these instances "entities".
 
-## 5. Scripting
+Templates contain starter values for almost all the describing variables of an entity. However, once the game is run, a particular instance of a template might (and probably will) have some values change; this does not change the whole template, but only the individual instance (as an analogy, if you have the same house blueprint as a neighbour, and they paint their door bright red, you'd be upset if your door suddenly changed to bright red too).
+
+### Creatures (UTC)
+
+### Doors (UTD)
+
+### Encounters (UTE)
+
+### Items (UTI)
+
+### Merchants (UTM)
+
+### Placeables (UTP)
+
+### Sounds (UTS)
+
+### Triggers (UTT)
+
+### Waypoints (UTW)
+
+## 5. Non-template GFF files
+These files are not GFF templates, but rather are entities of their own. These GFF files can be modified by the game engine at runtime, to update the information stored within them (this is, for example, how save games are implemented).
+
+### Area definitions (ARE)
+
+### Dialog files (DLG)
+
+### Factions (FAC)
+
+### GIT files (GIT)
+
+### GUI files (GUI)
+
+### IFO files (IFO)
+
+### Journal files (JRL)
+
+### Path files (PTH)
+
+### Resource(?) files (RES)
+
+## 6. Scripting
 Scripting is a crucial part of creating nearly any non-cosmetic mod for the KotOR games. It can be daunting for newer modders, and especially for those who have never written code before, but I promise it's not as bad as it looks.
 
 ### The NSS scripting language
@@ -289,7 +331,8 @@ You can call scripts through a variety of mechanisms, including:
  - When a given dialog line is _played_
  - When a given dialog line is being _considered_ (in this case, we use a StartingConditional script, discussed below)
  - When the player enters an area
- - When the player
+ - When the heartbeat for an entity is triggered by the engine
+ - And dozens more - if you want a script to be triggered when something happens in the game, you probably can do so
 
 Most of the triggers for scripts are fairly self-explanatory (e.g. OnEnter for areas/triggers/..., OnDamaged, etc.), but a couple of them aren't so obvious (and these ones tend to be the important ones!).
 
@@ -319,7 +362,7 @@ int StartingConditional() {
 ### NCS and how the scripting language actually works
 This is a significant point of discussion in "KotOR Modding 201", which I suggest reading after this tutorial, and maybe after creating some simple mods first. It goes into much more detail about how the game engine works behind the scenes. For now, we are going to basically consider NSS scripts "magic".
 
-## 6. Dialog
+## 7. Dialog
 KotOR and TSL are both RPGs with a very heavy story element, so it's no surprise that one of the main focuses of many larger mods is to create stories.
 
 ### DLGs and TLKs
