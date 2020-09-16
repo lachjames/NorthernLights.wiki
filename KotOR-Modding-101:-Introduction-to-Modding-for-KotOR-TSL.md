@@ -285,6 +285,11 @@ You can call scripts through a variety of mechanisms, including:
 Most of the triggers for scripts are fairly self-explanatory (e.g. OnEnter for areas/triggers/..., OnDamaged, etc.), but a couple of them aren't so obvious (and these ones tend to be the important ones!).
 
 #### OnHeartbeat scripts
+Most entities in the game has an OnHeartbeat script, from modules, to creatures, to doors. The OnHeartbeat script is run at regular intervals by the game engine; in both games, the engine defines the length of a heartbeat to be six seconds, but it's not guaranteed that the OnHeartbeat script will run exactly every six seconds.
+
+Generally, these scripts are useful for regularly executing a command on an entity (such as a call to the k_ai_master, which manages the AI for most creatures in the games, and expects to be called regularly by OnHeartbeat, as well as by other events).
+
+It's unlikely that you'll have to deal with OnHeartbeat scripts for smaller mods, but they can be very useful when trying to make entities do complex things over time. We'll see an example of this in "KotOR Modding 201".
 
 #### OnUserDefined scripts
 The base games come with many scripts, which govern things like the friendly/enemy AI, idle movement for creatures, loot tables, etc. It would be painful (and certainly error-prone) to be forced to duplicate an entire script if you just want to make an addition, for example, to what happens when a creature notices the player.
