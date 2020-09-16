@@ -2,7 +2,7 @@
 
 The Aurora/Odyssey engines is extremely powerful, and has a lot of functionality that modders are only now starting to fully understand, nearly 20 years after we first gained access to them through Neverwinter Nights 1. In this guide, we will go through some of the more complex and less-understood.
 
-Please be aware that, as you progress further into this guide (and then into "KotOR Modding 301" especially), you will be reading content which might not be fully understood by either the authors or, for that matter, anyone in the KotOR modding community. 
+Please be aware that, as you progress further into this guide (and then into "KotOR Modding 301" especially), you will be reading content which might not be fully understood by either the authors or, for that matter, anyone in the KotOR modding community.
 
 ## Testing mods
 
@@ -10,7 +10,9 @@ Please be aware that, as you progress further into this guide (and then into "Ko
 ## Mod compatibility, and TSL patcher
 
 
-## 
+## Advanced NSS Scripting Techniques
+
+### Signalling events using the SignalEvent engine action
 
 
-## NSS Scripting: How it really works
+## NSS Scripting: How it really works under the hood
