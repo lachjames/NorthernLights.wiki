@@ -4,5 +4,13 @@ The Aurora/Odyssey engines is extremely powerful, and has a lot of functionality
 
 Please be aware that, as you progress further into this guide (and then into "KotOR Modding 301" especially), you will be reading content which might not be fully understood by either the authors or, for that matter, anyone in the KotOR modding community. 
 
-## The MDL and MDX formats
+## Testing mods
 
+
+## Mod compatibility, and TSL patcher
+
+
+## 
+
+
+## NSS Scripting: How it really works
