@@ -8,9 +8,10 @@ In this guide, I will discuss the following key concepts, which should be well-u
  1. File structure: The game files for each game are, generally, stored in a collection of "archives" (a sort-of zip file). We'll discuss how these archives are organized, what they contain, and how files in one folder/archive can _override_ a file in another folder/archive.
  2. Formats: There are many different file formats used within the game files (most of them custom-built for either the KotOR games or, more commonly, the games that preceded them). Some of these are "archive" formats, which are used like zip files and contain other files within them, and others are "data" formats (with GFF, a custom, XML-like structure, being the most common of these).
  3. Modules: 
- 4. Templates: 
- 5. Scripting: 
- 6. Dialogs: 
+ 4. GFF Files (Templates):
+ 5. GFF Files (Non-Templates): 
+ 6. Scripting: 
+ 7. Dialogs: 
 
 ## 1. File structure
 The KotOR games use custom archive formats (as many games do) to compress/simplify the file structure behind each game. We will consider the contents of these archives later on, in the formats section - for now, 
