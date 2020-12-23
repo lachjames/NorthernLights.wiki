@@ -1,4 +1,7 @@
-Welcome to the NorthernLights wiki! Here you can find information on:
- - Installing and setting up the project using Unity as a base
- - Using the level editor to create modules
- - Playing KotOR/TSL using the engine reimplementation
+Hi, and thanks for looking for the NorthernLights wiki!
+
+I made a special repository for it, dedicated to KLE, modding tutorials, and fully open-sourced examples of mods. It's a work in progress, but you can find it at the link below:
+
+https://github.com/lachjames/KotOR-Modding-Guide
+
+Thanks!
