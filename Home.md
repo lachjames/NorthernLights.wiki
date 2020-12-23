@@ -4,4 +4,4 @@ I made a special repository for it, dedicated to KLE, modding tutorials, and ful
 
 https://github.com/lachjames/KotOR-Modding-Guide
 
-Thanks!
+Please ignore the pages on this wiki, as they're out of date. Thanks!
